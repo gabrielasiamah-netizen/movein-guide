@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accra — Cost & Commute Guide | MoveIn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F6F3; --concrete:#D9DCD2; --citron:#C6E13F; --olive:#5A6B14;
+    --slate:#43484F; --graphite:#202226; --graphite-2:#33363B; --mist:#6B7069;
+    --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--graphite);font-family:'Figtree',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.08;letter-spacing:-0.015em}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .btn{display:inline-block;background:var(--citron);color:var(--graphite);font-weight:700;font-size:.92rem;padding:13px 26px;border-radius:99px;text-decoration:none;border:none;cursor:pointer}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn.dark{background:var(--graphite);color:var(--citron)}
+  .btn.small{padding:9px 18px;font-size:.8rem}
+  section{padding:76px 0}
+  .sec-head{max-width:640px;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(1.6rem,3.8vw,2.3rem);margin-top:10px}
+  .sec-head p{margin-top:12px;color:var(--slate)}
+
+  .wm{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;text-decoration:none;color:var(--graphite)}
+  .wm .i-door{position:relative;display:inline-block;font-style:normal;color:var(--graphite);z-index:1}
+  .wm .i-door::before{content:"";position:absolute;left:50%;bottom:-0.03em;transform:translateX(-50%);width:.66em;height:.92em;background:var(--citron);border-radius:.32em .32em 0 0;z-index:-1}
+  .wm.on-dark, .wm.on-dark .i-door{color:#fff}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(32,34,38,.1)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .wm.brand{font-size:1.25rem}
+  .nav nav{display:none;gap:22px;font-size:.84rem;font-weight:600}
+  .nav nav a{color:var(--slate);text-decoration:none}
+  @media(min-width:820px){.nav nav{display:flex}}
+  .breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--mist);letter-spacing:.04em}
+  .breadcrumb a{color:var(--olive);text-decoration:none}
+
+  /* hero */
+  .hero{background:var(--graphite);color:#fff;padding:60px 0 0;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--graphite) 34%, rgba(32,34,38,.7) 62%, rgba(32,34,38,.2) 100%)}
+  .hero-in{position:relative;z-index:2;padding-bottom:52px;max-width:660px}
+  .hero h1{font-size:clamp(2rem,4.8vw,3.1rem);font-weight:700;color:#fff}
+  .hero h1 em{font-style:normal;color:var(--citron)}
+  .hero p.lede{margin-top:16px;font-size:1.02rem;color:#CBCDC5}
+  .hero-ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+  .hstat b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;display:block;color:#fff}
+  .hstat span{font-size:.74rem;color:#9A9F96}
+  .badge-float{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--graphite);border-radius:14px;padding:9px 15px;font-size:.76rem;font-weight:700;margin-top:30px}
+  .badge-float .dot{width:8px;height:8px;border-radius:50%;background:var(--citron)}
+  .badge-float .mono{color:var(--olive);font-size:.7rem;font-weight:500;margin-left:4px}
+
+  /* principle */
+  .principle{background:#fff}
+  .principle .grid{display:grid;gap:24px}
+  @media(min-width:820px){.principle .grid{grid-template-columns:1.1fr .9fr}}
+  .principle h2{font-size:clamp(1.5rem,3.4vw,2rem)}
+  .principle p{color:var(--slate);margin-top:14px}
+  .principle-img{border-radius:var(--r);overflow:hidden;height:100%;min-height:220px}
+  .principle-img img{width:100%;height:100%;object-fit:cover}
+
+  /* tier cards */
+  .tiers{background:var(--paper)}
+  .tier-grid{display:grid;gap:20px}
+  @media(min-width:860px){.tier-grid{grid-template-columns:repeat(3,1fr)}}
+  .tier-card{border-radius:var(--r);overflow:hidden;border:1px solid rgba(32,34,38,.1);background:#fff;display:flex;flex-direction:column}
+  .tier-visual{height:150px;position:relative}
+  .tier-visual img{width:100%;height:100%;object-fit:cover}
+  .tier-visual.graphic{background:var(--graphite);display:flex;align-items:center;justify-content:center}
+  .tier-visual.graphic.value{background:var(--concrete)}
+  .tier-visual .tag{position:absolute;top:14px;left:14px;background:#fff;border-radius:99px;padding:5px 13px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.04em}
+  .tier-body{padding:22px 24px;flex:1;display:flex;flex-direction:column}
+  .tier-body h3{font-size:1.15rem}
+  .tier-body .areas{font-size:.74rem;color:var(--mist);margin-top:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:.02em}
+  .tier-stats{display:flex;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(32,34,38,.08)}
+  .tier-stats div b{display:block;font-family:'IBM Plex Mono',monospace;font-size:.86rem;color:var(--olive)}
+  .tier-stats div span{font-size:.68rem;color:var(--mist)}
+  .tier-body p.note{font-size:.82rem;color:var(--slate);margin-top:14px;flex:1}
+  .tier-card.hi{border-color:var(--citron);box-shadow:0 0 0 1px var(--citron)}
+  .tier-card.hi .tier-body{background:linear-gradient(180deg,#fff, #FCFDF6)}
+
+  /* calculator with area chips */
+  .calc-sec{background:#fff}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .chip{background:var(--paper);border:1px solid rgba(32,34,38,.14);border-radius:99px;padding:8px 16px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--slate)}
+  .chip:hover{border-color:var(--olive)}
+  .chip.active{background:var(--graphite);color:var(--citron);border-color:var(--graphite)}
+  .calc-card{background:var(--paper);border:1px solid rgba(32,34,38,.1);border-radius:var(--r);box-shadow:0 30px 70px -45px rgba(20,22,26,.3);overflow:hidden;display:grid}
+  @media(min-width:920px){.calc-card{grid-template-columns:1fr 1fr}}
+  .calc-inputs{padding:34px 34px 30px;background:#fff}
+  .calc-inputs h3{font-size:1.15rem;margin-bottom:6px}
+  .calc-inputs .hint{font-size:.82rem;color:var(--mist);margin-bottom:20px}
+  .field{margin-bottom:20px}
+  .field label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600;margin-bottom:7px}
+  .field label output{font-family:'IBM Plex Mono',monospace;color:var(--olive);font-weight:500}
+  input[type=range]{width:100%;appearance:none;height:6px;border-radius:99px;background:var(--concrete);outline:none}
+  input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--citron);border:3px solid #fff;box-shadow:0 2px 8px rgba(29,38,32,.3);cursor:pointer}
+  .calc-result{background:var(--graphite);color:#fff;padding:34px}
+  .calc-result .eyebrow{color:var(--citron)}
+  .cr-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.2);font-size:.88rem}
+  .cr-total{margin-top:16px;background:rgba(198,225,63,.14);border:1px solid rgba(198,225,63,.4);border-radius:14px;padding:16px 18px}
+  .cr-total b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;color:var(--citron);display:block}
+  .cr-total span{font-size:.8rem;color:#B9BDB4}
+  .cr-note{font-size:.7rem;color:#8A8F87;margin-top:12px}
+
+  /* distance map */
+  .distmap{background:var(--paper)}
+  .map-frame{background:#fff;border:1px solid rgba(32,34,38,.1);border-radius:var(--r);padding:28px;display:grid;gap:28px}
+  @media(min-width:880px){.map-frame{grid-template-columns:1.15fr .85fr;align-items:center}}
+  .rings{position:relative;width:100%;aspect-ratio:1/1;max-width:460px;margin:0 auto}
+  .ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(32,34,38,.16);top:50%;left:50%;transform:translate(-50%,-50%)}
+  .ring.r1{width:34%;height:34%}
+  .ring.r2{width:64%;height:64%}
+  .ring.r3{width:96%;height:96%}
+  .center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;text-align:center}
+  .center .dot{width:14px;height:14px;border-radius:50%;background:var(--graphite);margin:0 auto}
+  .center span{display:block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--graphite);font-weight:700;margin-top:4px;white-space:nowrap}
+  .pin{position:absolute;transform:translate(-50%,-50%);text-align:center;z-index:3}
+  .pin i{display:block;width:9px;height:9px;border-radius:50%;margin:0 auto;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .pin span{display:block;font-size:.62rem;font-weight:700;color:var(--graphite);margin-top:3px;white-space:nowrap;background:rgba(246,246,243,.85);padding:1px 4px;border-radius:3px}
+  .pin.premium i{background:var(--graphite)}
+  .pin.connected i{background:var(--citron)}
+  .pin.value i{background:#9AA79C}
+  .map-legend{font-size:.72rem;color:var(--mist);text-align:center;margin-top:14px}
+  .map-side h3{font-size:1.2rem}
+  .map-side p{color:var(--slate);font-size:.88rem;margin-top:10px}
+  .map-side ul{list-style:none;margin-top:16px}
+  .map-side li{display:flex;align-items:center;gap:9px;font-size:.82rem;padding:5px 0;color:var(--slate)}
+  .map-side li i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+  /* area table */
+  .areatable{background:#fff}
+  table.areas{width:100%;border-collapse:collapse}
+  table.areas th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);padding:0 14px 10px 0;border-bottom:2px solid var(--graphite)}
+  table.areas td{padding:13px 14px 13px 0;border-bottom:1px solid rgba(32,34,38,.08);font-size:.86rem;color:var(--slate)}
+  table.areas td b{color:var(--graphite)}
+  table.areas .num{font-family:'IBM Plex Mono',monospace;color:var(--olive);white-space:nowrap}
+  table.areas tr.hi td{background:#FCFDF6}
+  .tierbadge{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+
+  /* worked example */
+  .worked{background:var(--graphite-2);color:#fff}
+  .worked .sec-head h2{color:#fff}
+  .worked .sec-head p{color:#C1C4BC}
+  .compare{display:grid;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+  @media(min-width:760px){.compare{grid-template-columns:1fr 1fr}}
+  .cpanel{padding:28px 30px}
+  .cpanel.a{background:rgba(255,255,255,.04)}
+  .cpanel.b{background:var(--citron)}
+  .cpanel .k{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+  .cpanel.a .k{color:#9AA79C}
+  .cpanel.b .k{color:#3E4A18}
+  .cpanel .row{display:flex;justify-content:space-between;padding:10px 0;font-size:.88rem;border-bottom:1px dashed rgba(0,0,0,.1)}
+  .cpanel.a .row{border-bottom-color:rgba(255,255,255,.14);color:#D5D8D1}
+  .cpanel.b .row{color:#2E3618}
+  .cpanel .total{font-weight:700;font-size:1.15rem;margin-top:6px}
+  .cpanel.a .total{color:#fff}
+  .cpanel.b .total{color:#202226}
+  .worked-callout{margin-top:22px;background:rgba(198,225,63,.1);border:1px solid rgba(198,225,63,.35);border-radius:14px;padding:20px 24px}
+  .worked-callout b{color:var(--citron)}
+  .worked-callout p{color:#D5D8D1;font-size:.9rem}
+
+  /* ---------- the homes / building type ethos ---------- */
+  .homes{background:#fff}
+  .homes .sec-head p{max-width:720px}
+  .home-grid{display:grid;gap:22px;margin-top:8px}
+  @media(min-width:760px){.home-grid{grid-template-columns:1fr 1fr}}
+  .home-card{background:var(--paper);border:1px solid rgba(32,34,38,.1);border-radius:var(--r);overflow:hidden}
+  .home-visual{height:170px;position:relative;overflow:hidden}
+  .home-visual img{width:100%;height:100%;object-fit:cover}
+  .home-info{padding:22px 24px}
+  .home-info h3{font-size:1.25rem}
+  .home-info .specs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .home-info .pill{background:var(--concrete);border-radius:99px;padding:3px 12px;font-weight:600;color:#4A4F44;font-size:.72rem}
+  .home-info .price{font-family:'IBM Plex Mono',monospace;color:var(--olive);font-size:.84rem;margin-top:14px}
+  .ethos-strip{display:grid;gap:16px;margin-top:32px}
+  @media(min-width:820px){.ethos-strip{grid-template-columns:repeat(3,1fr)}}
+  .ethos-item{border:1px solid rgba(32,34,38,.1);border-radius:14px;padding:20px 22px}
+  .ethos-item h4{font-size:1rem}
+  .ethos-item p{font-size:.85rem;color:var(--slate);margin-top:8px}
+
+  /* ---------- how it works ---------- */
+  .how{background:var(--paper)}
+  .steps{display:grid;gap:16px;margin-top:8px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:#fff;border:1px solid rgba(32,34,38,.1);border-radius:var(--r);padding:24px 22px}
+  .step .n{width:36px;height:36px;border-radius:10px;background:var(--graphite);color:var(--citron);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;margin-bottom:14px}
+  .step h3{font-size:.98rem;margin-bottom:6px}
+  .step p{font-size:.82rem;color:var(--slate)}
+
+  /* ---------- community ---------- */
+  .community{background:#fff}
+  .quotes{display:grid;gap:18px;margin-top:8px}
+  @media(min-width:820px){.quotes{grid-template-columns:repeat(3,1fr)}}
+  .quote{background:var(--paper);border:1px solid rgba(32,34,38,.1);border-radius:var(--r);padding:24px}
+  .quote p{font-size:.9rem}
+  .quote .who{margin-top:16px;display:flex;align-items:center;gap:11px}
+  .quote .av{width:38px;height:38px;border-radius:50%;background:var(--concrete);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.78rem;color:var(--olive);flex-shrink:0;overflow:hidden}
+  .quote .av.img img{width:100%;height:100%;object-fit:cover}
+  .quote .who b{display:block;font-size:.84rem}
+  .quote .who span{font-size:.72rem;color:var(--mist)}
+  .proof-flag{margin-top:18px;background:#FFF4E0;border:1px solid #E0B25C;border-radius:12px;padding:12px 16px;font-size:.76rem;color:#5C4415;line-height:1.5}
+
+  /* cta */
+  .cta{background:var(--citron)}
+  .cta .wrap{text-align:center}
+  .cta h2{font-size:clamp(1.6rem,3.6vw,2.2rem);color:var(--graphite)}
+  .cta p{color:#3E4A18;margin-top:10px}
+  .cta .btn{margin-top:22px}
+
+  footer{background:var(--graphite);color:#C1C4BC;padding:48px 0}
+  footer .f-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .powered{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <a class="wm brand" href="#top" aria-label="MoveIn — home">move<span class="i-door">i</span>n</a>
+    <nav>
+      <a href="#tiers">Tiers</a>
+      <a href="#truecost">True cost</a>
+      <a href="#homes">Homes</a>
+      <a href="#community">Community</a>
+      <a href="#areas">All areas</a>
+    </nav>
+    <a class="btn small" href="#truecost">Find your area</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="https://images.pexels.com/photos/7060814/pexels-photo-7060814.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" role="presentation"></div>
+  <div class="wrap hero-in">
+    <div class="breadcrumb"><a href="#">MoveIn</a> / Resources / Cost &amp; Commute Guide</div>
+    <div class="eyebrow" style="color:var(--citron);margin-top:14px">Central Accra · Move-in ready · From GHS 2,400/mo</div>
+    <h1 style="margin-top:12px">Live where life happens. <em>Move in this month.</em></h1>
+    <p class="lede">Beautifully finished homes in central, connected Accra — priced on what living actually costs you, not just rent. This guide shows exactly how that math works, area by area.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#truecost">Calculate your true cost</a>
+      <a class="btn ghost" href="#tiers">See the tiers</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>12 min</b><span>average commute, MoveIn residents</span></div>
+      <div class="hstat"><b>GHS 0</b><span>hidden fees — pricing in full, always</span></div>
+      <div class="hstat"><b>Weeks</b><span>from reservation to keys, not years</span></div>
+    </div>
+    <div class="badge-float"><span class="dot"></span>Now leasing · Dzorwulu<span class="mono">2 of 6 homes left</span></div>
+  </div>
+</header>
+
+<section class="principle">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">The principle</div>
+      <h2>Rent is a number on a listing. Transport is a cost that arrives later.</h2>
+      <p>In fuel, in fares, in the hour and a half lost twice a day. Most people compare rent to rent. The comparison that actually matters is total cost of living: rent <b>plus</b> transport <b>plus</b> the time. An area that looks cheaper on rent alone can end up costing more, once the commute is priced in.</p>
+    </div>
+    <div class="principle-img"><img src="https://images.pexels.com/photos/5991144/pexels-photo-5991144.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Young Accra professional, confident and at ease"></div>
+  </div>
+</section>
+
+<section class="tiers" id="tiers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Three tiers, at a glance</div>
+      <h2>Every area in Accra trades rent against commute somewhere on this scale.</h2>
+    </div>
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div class="tier-visual graphic"><span class="tag">PREMIUM</span></div>
+        <div class="tier-body">
+          <h3>Central, shortest commute</h3>
+          <div class="areas">CANTONMENTS · AIRPORT RESIDENTIAL · RIDGE · LABONE · EAST LEGON</div>
+          <div class="tier-stats">
+            <div><b>GHS 2,500–5,000+</b><span>studio / 1-bed</span></div>
+            <div><b>5–15 min</b><span>to Airport City</span></div>
+          </div>
+          <p class="note">Highest rent in the city, but the commute essentially disappears.</p>
+        </div>
+      </div>
+      <div class="tier-card hi">
+        <div class="tier-visual"><span class="tag">CONNECTED</span><img src="https://images.pexels.com/photos/4254147/pexels-photo-4254147.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Young professional moving into a modern apartment"></div>
+        <div class="tier-body">
+          <h3>The sweet spot</h3>
+          <div class="areas">DZORWULU · OSU · NORTH LEGON · SPINTEX</div>
+          <div class="tier-stats">
+            <div><b>GHS 1,800–3,200</b><span>studio / 1-bed</span></div>
+            <div><b>10–20 min</b><span>off-peak</span></div>
+          </div>
+          <p class="note">A meaningful saving on Premium rent, for a commute that's still short. This is where MoveIn's first homes sit.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-visual graphic value"><span class="tag" style="background:var(--graphite);color:var(--citron)">VALUE</span></div>
+        <div class="tier-body">
+          <h3>Lowest rent, longest commute</h3>
+          <div class="areas">ACHIMOTA · MADINA · ADENTA · ASHAIMAN · KASOA</div>
+          <div class="tier-stats">
+            <div><b>GHS 350–2,200</b><span>studio / 1-bed</span></div>
+            <div><b>25–70+ min</b><span>worse at peak</span></div>
+          </div>
+          <p class="note">The cheapest rent on paper. Run the full comparison before assuming it's cheaper overall.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calc-sec" id="truecost">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Try it with your own numbers</div>
+      <h2>Pick where you live now — or slide to match your situation.</h2>
+      <p>Tap an area for typical figures, or adjust the sliders yourself.</p>
+    </div>
+    <div class="chips" id="chips">
+      <div class="chip" data-rent="3800" data-transport="20" data-hours="0.3">Airport Residential</div>
+      <div class="chip" data-rent="2800" data-transport="15" data-hours="0.4">Dzorwulu</div>
+      <div class="chip" data-rent="2400" data-transport="45" data-hours="0.6">Spintex</div>
+      <div class="chip" data-rent="1800" data-transport="55" data-hours="1.0">Madina</div>
+      <div class="chip active" data-rent="1700" data-transport="65" data-hours="1.2">Adenta</div>
+      <div class="chip" data-rent="1000" data-transport="90" data-hours="1.8">Kasoa</div>
+    </div>
+    <div class="calc-card">
+      <div class="calc-inputs">
+        <h3>Your current setup</h3>
+        <p class="hint">Slide to fine-tune, or tap another area above.</p>
+        <div class="field">
+          <label for="rent">Current monthly rent <output id="rentOut">GHS 1,700</output></label>
+          <input type="range" id="rent" min="350" max="6000" step="50" value="1700">
+        </div>
+        <div class="field">
+          <label for="transport">Daily transport to town (both ways) <output id="transportOut">GHS 65</output></label>
+          <input type="range" id="transport" min="0" max="250" step="5" value="65">
+        </div>
+        <div class="field">
+          <label for="hours">Hours in traffic per day <output id="hoursOut">1.2 hrs</output></label>
+          <input type="range" id="hours" min="0" max="6" step="0.1" value="1.2">
+        </div>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <div class="eyebrow">Your true monthly cost</div>
+        <div class="cr-row"><span>Your rent</span><span class="mono" id="rRent">GHS 1,700</span></div>
+        <div class="cr-row"><span>Your transport (22 working days)</span><span class="mono" id="rTransport">GHS 1,430</span></div>
+        <div class="cr-row"><span>Your total</span><span class="mono" id="rTotal">GHS 3,130</span></div>
+        <div class="cr-row"><span>MoveIn Dzorwulu, walk to work</span><span class="mono">GHS 2,730</span></div>
+        <div class="cr-total">
+          <b id="rSave">You keep GHS 400 + 18 hrs</b>
+          <span id="rSaveNote">every single month — plus your evenings back.</span>
+        </div>
+        <p class="cr-note">Illustrative comparison, built from the area ranges in this guide. MoveIn Dzorwulu figure = GHS 2,400 rent + GHS 330 est. monthly transport. Run your own exact numbers with a MoveIn team member for a precise comparison.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="distmap" id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Relative distance</div>
+      <h2>How far each tier really sits from where you work.</h2>
+      <p>Illustrative distance from Airport City — Accra's main employment hub — not to exact geographic scale. A live, accurately-pinned map of every area is available on request.</p>
+    </div>
+    <div class="map-frame">
+      <div class="rings">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="center"><div class="dot"></div><span>AIRPORT CITY</span></div>
+
+        <div class="pin premium" style="top:38%;left:60%"><i></i><span>Cantonments</span></div>
+        <div class="pin premium" style="top:33%;left:44%"><i></i><span>Airport Res.</span></div>
+        <div class="pin premium" style="top:60%;left:36%"><i></i><span>Ridge</span></div>
+        <div class="pin premium" style="top:66%;left:58%"><i></i><span>Labone</span></div>
+        <div class="pin premium" style="top:22%;left:66%"><i></i><span>East Legon</span></div>
+
+        <div class="pin connected" style="top:20%;left:30%"><i></i><span>Dzorwulu</span></div>
+        <div class="pin connected" style="top:76%;left:44%"><i></i><span>Osu</span></div>
+        <div class="pin connected" style="top:14%;left:78%"><i></i><span>North Legon</span></div>
+        <div class="pin connected" style="top:46%;left:86%"><i></i><span>Spintex</span></div>
+
+        <div class="pin value" style="top:6%;left:12%"><i></i><span>Achimota</span></div>
+        <div class="pin value" style="top:2%;left:60%"><i></i><span>Madina</span></div>
+        <div class="pin value" style="top:2%;left:88%"><i></i><span>Adenta</span></div>
+        <div class="pin value" style="top:90%;left:82%"><i></i><span>Ashaiman</span></div>
+        <div class="pin value" style="top:82%;left:6%"><i></i><span>Kasoa</span></div>
+      </div>
+      <div>
+        <h3>Reading the rings</h3>
+        <p>Each ring is roughly a commute band from Airport City — inner is shortest, outer is longest. Position within a ring is illustrative, not a literal coordinate.</p>
+        <ul>
+          <li><i style="background:var(--graphite)"></i> Premium — 5–15 min band</li>
+          <li><i style="background:var(--citron)"></i> Connected — 10–35 min band</li>
+          <li><i style="background:#9AA79C"></i> Value — 20–70+ min band</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="areatable" id="areas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Area by area</div>
+      <h2>Every area in this guide, ranked by tier.</h2>
+      <p>Studio/1-bed rent ranges are typical asking rents, mid-2026. Commute times are off-peak to Airport City / CBD and can run 60–100% longer at peak. Sources: Ghana Property Centre, The Africanvestor, Ownkey, Rome2Rio.</p>
+    </div>
+    <table class="areas">
+      <thead><tr><th>Area</th><th>Studio / 1-bed rent</th><th>Commute*</th><th>Character</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tierbadge" style="background:var(--graphite)"></span><b>Airport Residential</b></td><td class="num">GHS 2,800–5,000+</td><td class="num">5–10 min</td><td>On the doorstep of the business district</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--graphite)"></span><b>Ridge</b></td><td class="num">GHS 2,800–4,500+</td><td class="num">5–15 min</td><td>Government and institutional heart</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--graphite)"></span><b>Cantonments</b></td><td class="num">GHS 2,800–5,000+</td><td class="num">10–15 min</td><td>Diplomatic quarter</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--graphite)"></span><b>Labone</b></td><td class="num">GHS 2,500–4,000</td><td class="num">10–15 min</td><td>Accessible edge of Premium</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--graphite)"></span><b>East Legon</b></td><td class="num">GHS 2,500–4,500</td><td class="num">10–25 min</td><td>Accra's most established address</td></tr>
+        <tr class="hi"><td><span class="tierbadge" style="background:var(--citron)"></span><b>Dzorwulu</b></td><td class="num">GHS 2,400–3,200</td><td class="num">~12 min avg.</td><td>MoveIn's first location</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--citron)"></span><b>Osu</b></td><td class="num">GHS 2,000–3,200</td><td class="num">10–15 min</td><td>Dense, walkable, café strip</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--citron)"></span><b>Spintex</b></td><td class="num">GHS 1,800–3,000</td><td class="num">15–20 min off-peak</td><td>Fast-growing corridor</td></tr>
+        <tr><td><span class="tierbadge" style="background:var(--citron)"></span><b>North Legon</b></td><td class="num">GHS 1,800–2,800</td><td class="num">25–35 min</td><td>Newer, quieter</td></tr>
+        <tr><td><span class="tierbadge" style="background:#9AA79C"></span><b>Achimota</b></td><td class="num">GHS 1,500–2,200</td><td class="num">25–35 min</td><td>Established, well-connected</td></tr>
+        <tr><td><span class="tierbadge" style="background:#9AA79C"></span><b>Madina</b></td><td class="num">GHS 1,400–2,200</td><td class="num">20–45+ min</td><td>Cheapest near the university corridor</td></tr>
+        <tr><td><span class="tierbadge" style="background:#9AA79C"></span><b>Adenta</b></td><td class="num">GHS 1,400–2,000</td><td class="num">20–50+ min</td><td>Rent looks cheapest — see below</td></tr>
+        <tr><td><span class="tierbadge" style="background:#9AA79C"></span><b>Ashaiman</b></td><td class="num">GHS 400–1,200</td><td class="num">35–50+ min</td><td>Lowest rent, longest commute</td></tr>
+        <tr><td><span class="tierbadge" style="background:#9AA79C"></span><b>Kasoa</b></td><td class="num">from GHS 350 (room)</td><td class="num">45–70+ min</td><td>Furthest-out affordable option</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="worked">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The worked example</div>
+      <h2>Why "cheaper" rent isn't always cheaper.</h2>
+      <p>Adenta rent looks like the better deal against Dzorwulu — until the commute is priced in.</p>
+    </div>
+    <div class="compare">
+      <div class="cpanel a">
+        <div class="k">Adenta — Value tier</div>
+        <div class="row"><span>Studio rent</span><span class="mono">GHS 1,700</span></div>
+        <div class="row"><span>Transport (22 days)</span><span class="mono">GHS 1,430</span></div>
+        <div class="row" style="border-bottom:none"><span>True monthly cost</span><span class="mono total">GHS 3,130</span></div>
+      </div>
+      <div class="cpanel b">
+        <div class="k">Dzorwulu — Connected tier</div>
+        <div class="row"><span>Studio rent</span><span class="mono">GHS 2,400</span></div>
+        <div class="row"><span>Transport (22 days)</span><span class="mono">GHS 330</span></div>
+        <div class="row" style="border-bottom:none"><span>True monthly cost</span><span class="mono total">GHS 2,730</span></div>
+      </div>
+    </div>
+    <div class="worked-callout">
+      <p><b>Adenta's rent is GHS 700 cheaper.</b> Once transport is added, Dzorwulu comes out <b>GHS 400 a month cheaper overall</b> — and hands back roughly an hour a day that Adenta's commute quietly takes. That gap is the whole argument for pricing on total cost of living rather than rent alone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="homes" id="homes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What MoveIn actually builds</div>
+      <h2>Small footprint, real community — not just an address.</h2>
+      <p>MoveIn's homes are factory-built off-site and installed in weeks, not years — which is exactly what makes the Connected tier possible. A small footprint (18–36 sqm) means we can place landscaped, managed stands close to where people already want to live, at a price a much larger conventional building couldn't match.</p>
+    </div>
+    <div class="home-grid">
+      <div class="home-card">
+        <div class="home-visual"><img src="https://images.pexels.com/photos/7060814/pexels-photo-7060814.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Clean bright modern studio apartment interior with minimal furnishings"></div>
+        <div class="home-info">
+          <h3>The Studio</h3>
+          <div class="specs"><span class="pill">18 sqm</span><span class="pill">Fully fitted kitchen</span><span class="pill">A/C ready</span><span class="pill">Managed community</span></div>
+          <div class="price">FROM GHS 2,400/MO · OR OWN FROM GHS 1,150/MO ON RENT-TO-OWN</div>
+        </div>
+      </div>
+      <div class="home-card">
+        <div class="home-visual"><img src="https://cdn.mos.cms.futurecdn.net/jvAoPvT5S8YKEK6EcaGzya-2560-80.jpg" alt="Bright one-bedroom apartment living area with modern minimal furniture"></div>
+        <div class="home-info">
+          <h3>The One &amp; Two-Bed</h3>
+          <div class="specs"><span class="pill">36 sqm</span><span class="pill">Private outdoor space</span><span class="pill">Work-from-home corner</span><span class="pill">Landscaped stand</span></div>
+          <div class="price">FROM GHS 3,800/MO · DIASPORA &amp; INSTALMENT PLANS AVAILABLE</div>
+        </div>
+      </div>
+    </div>
+    <div class="ethos-strip">
+      <div class="ethos-item"><h4>Built better, not just faster</h4><p>Raised on stilts, factory-precise construction — no dampness, no shortcuts, despite the 4–5 week build time.</p></div>
+      <div class="ethos-item"><h4>The U-shape, not a block</h4><p>Homes are arranged around a shared central courtyard and dining area — so a compact studio doesn't mean an isolated one.</p></div>
+      <div class="ethos-item"><h4>Managed, not just built</h4><p>Landscaped grounds, professional management, and neighbours at a similar stage of life — the community is part of the product.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From first visit to keys — in weeks.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Visit a demo home</h3><p>Walk through a finished unit in Accra. See the finishes, sit in the space, check the commute from your office.</p></div>
+      <div class="step"><div class="n">2</div><h3>Pick your plan</h3><p>Rent monthly or quarterly, buy outright, or start rent-to-own. The number you see is the number you pay.</p></div>
+      <div class="step"><div class="n">3</div><h3>Reserve your home</h3><p>Title-verified land, warrantied build, managed community. Your deposit is protected from day one.</p></div>
+      <div class="step"><div class="n">4</div><h3>Move in</h3><p>Factory-built means weeks, not years. Fully finished and connected — bring your bags, not your builder.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Community</div>
+      <h2>People before property.</h2>
+      <p>Landscaped stands, professional management, and neighbours at the same stage of life. This is what the first step should feel like.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <p>"I used to leave Kasoa at 5:30am to make a 9am meeting. Now I walk to work and cook dinner at home."</p>
+        <div class="who"><div class="av img"><img src="https://cdn.abacus.ai/images/c7bf4935-66b6-4d7a-88f4-7c2c07b38bcb.png" alt="Ama B."></div><div><b>Ama B.</b><span>Product designer · The Studio, Dzorwulu</span></div></div>
+      </div>
+      <div class="quote">
+        <p>"The rent-to-own maths just worked. Every month builds toward something that's mine."</p>
+        <div class="who"><div class="av img"><img src="https://images.pexels.com/photos/35681211/pexels-photo-35681211.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Kwame O."></div><div><b>Kwame O.</b><span>Software engineer · One-Bed, East Legon</span></div></div>
+      </div>
+      <div class="quote">
+        <p>"Verified title, one contract, payments from my UK account. This is how it should have always worked."</p>
+        <div class="who"><div class="av img"><img src="https://images.pexels.com/photos/10850704/pexels-photo-10850704.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Efua A."></div><div><b>Efua A.</b><span>Diaspora owner · Two-Bed, Spintex</span></div></div>
+      </div>
+    </div>
+    <div class="proof-flag">Matches the photos and quotes already live on movein.abacusai.app/#community — still illustrative pending real, consented resident stories.</div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to see your own numbers?</h2>
+    <p>Book a visit to the Dzorwulu demo home, or run your exact comparison with a MoveIn team member.</p>
+    <a class="btn dark" href="#truecost">Calculate your true cost</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-row">
+    <a class="wm on-dark" href="#top" aria-label="MoveIn — home">move<span class="i-door">i</span>n</a>
+    <span class="powered">POWERED BY BEAUFORT PROPERTIES</span>
+  </div>
+</footer>
+
+<script>
+  const GHS = n => 'GHS ' + Math.round(n).toLocaleString('en-GH');
+  const MOVEIN_TOTAL = 2730; // 2400 rent + 330 transport, Dzorwulu
+  const rent = document.getElementById('rent');
+  const transport = document.getElementById('transport');
+  const hours = document.getElementById('hours');
+  const chips = document.querySelectorAll('.chip');
+
+  function update(){
+    const r = +rent.value, t = +transport.value, h = +hours.value;
+    const monthlyTransport = t * 22;
+    const total = r + monthlyTransport;
+    const save = total - MOVEIN_TOTAL;
+    const hrsSaved = Math.max(0, Math.round((h - 0.4) * 22));
+    document.getElementById('rentOut').textContent = GHS(r);
+    document.getElementById('transportOut').textContent = GHS(t);
+    document.getElementById('hoursOut').textContent = h.toFixed(1) + ' hrs';
+    document.getElementById('rRent').textContent = GHS(r);
+    document.getElementById('rTransport').textContent = GHS(monthlyTransport);
+    document.getElementById('rTotal').textContent = GHS(total);
+    const saveEl = document.getElementById('rSave');
+    const noteEl = document.getElementById('rSaveNote');
+    if (save >= 0){
+      saveEl.textContent = 'You keep ' + GHS(save) + (hrsSaved ? ' + ' + hrsSaved + ' hrs' : '');
+      noteEl.textContent = 'every single month — plus your evenings back.';
+    } else {
+      saveEl.textContent = GHS(-save) + ' more — but ' + hrsSaved + ' hrs back';
+      noteEl.textContent = 'a small premium for a central address, and every commuting hour returned to you.';
+    }
+  }
+  [rent, transport, hours].forEach(el => el.addEventListener('input', update));
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      rent.value = chip.dataset.rent;
+      transport.value = chip.dataset.transport;
+      hours.value = chip.dataset.hours;
+      update();
+    });
+  });
+  update();
+</script>
+</body>
+</html>
